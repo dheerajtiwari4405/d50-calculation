@@ -522,7 +522,7 @@ function resetAll() {
 
   calculatePSDResult();
 
-  showToast("❌ Total retained cannot exceed 100%.", "error");
+  showToast("🔄 All fields reset successfully.", "info");
 }
 /* ==========================================
         PRINT REPORT
@@ -582,19 +582,19 @@ function showToast(message, type = "info") {
 
   switch (type) {
     case "success":
-      toast.classList.add("toast-success");
+      toast.classList.add("success");
       break;
 
     case "error":
-      toast.classList.add("toast-error");
+      toast.classList.add("error");
       break;
 
     case "warning":
-      toast.classList.add("toast-warning");
+      toast.classList.add("warning");
       break;
 
     default:
-      toast.classList.add("toast-info");
+      toast.classList.add("info");
   }
   setTimeout(() => {
     toast.classList.remove("show");
@@ -671,99 +671,77 @@ let installPrompt = null;
 
 const installButton = document.getElementById("installApp");
 
-
 /* ==========================================
         CHECK APP ALREADY INSTALLED
 ========================================== */
 
 function checkAppInstalled() {
+  // Android / Chrome PWA
+  if (window.matchMedia("(display-mode: standalone)").matches) {
+    installButton.style.display = "none";
 
-    // Android / Chrome PWA
-    if (window.matchMedia("(display-mode: standalone)").matches) {
+    return true;
+  }
 
-        installButton.style.display = "none";
+  // iPhone / iPad PWA
+  if (window.navigator.standalone === true) {
+    installButton.style.display = "none";
 
-        return true;
-    }
+    return true;
+  }
 
-    // iPhone / iPad PWA
-    if (window.navigator.standalone === true) {
-
-        installButton.style.display = "none";
-
-        return true;
-    }
-
-    return false;
+  return false;
 }
-
 
 /* ==========================================
         INSTALL PROMPT AVAILABLE
 ========================================== */
 
 window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
 
-    event.preventDefault();
+  installPrompt = event;
 
-    installPrompt = event;
-
-    // Agar app already installed nahi hai tabhi button dikhao
-    if (!checkAppInstalled()) {
-
-        installButton.style.display = "inline-flex";
-
-    }
-
+  // Agar app already installed nahi hai tabhi button dikhao
+  if (!checkAppInstalled()) {
+    installButton.style.display = "inline-flex";
+  }
 });
-
 
 /* ==========================================
         INSTALL BUTTON CLICK
 ========================================== */
 
 installButton.addEventListener("click", async () => {
+  if (!installPrompt) {
+    return;
+  }
 
-    if (!installPrompt) {
+  installPrompt.prompt();
 
-        return;
+  const choice = await installPrompt.userChoice;
 
-    }
+  if (choice.outcome === "accepted") {
+    console.log("App Installed");
 
-    installPrompt.prompt();
+    // Install hone ke turant baad button hide
+    installButton.style.display = "none";
+  }
 
-    const choice = await installPrompt.userChoice;
-
-
-    if (choice.outcome === "accepted") {
-
-        console.log("App Installed");
-
-        // Install hone ke turant baad button hide
-        installButton.style.display = "none";
-
-    }
-
-
-    installPrompt = null;
-
+  installPrompt = null;
 });
-
 
 /* ==========================================
         APP INSTALLED EVENT
 ========================================== */
 
 window.addEventListener("appinstalled", () => {
+  console.log("PWA Successfully Installed");
 
-    console.log("PWA Successfully Installed");
+  installButton.style.display = "none";
 
-    installButton.style.display = "none";
-
-    installPrompt = null;
-
+  installPrompt = null;
 });
-
 
 /* ==========================================
         PAGE LOAD CHECK
