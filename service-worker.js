@@ -1,4 +1,4 @@
-vconst CACHE_NAME = "lab-calculator-v5";
+vconst CACHE_NAME = "lab-calculator-v6";
 
 const urlsToCache = [
   "./",
