@@ -656,34 +656,59 @@ td {
 
 .update-popup {
   position: fixed;
-
   left: 50%;
-
-  bottom: 20px;
-
+  top: 20px; 
   transform: translateX(-50%);
-
-  width: 330px;
-
-  padding: 20px;
-
+  width: 90%;
+  max-width: 350px;
+  padding: 22px 20px 20px;
   border-radius: 15px;
-
   background: #1f2937;
-
+  border: 2px solid #00e5ff;
   color: white;
-
   text-align: center;
-
   display: none;
+  z-index: 9999999; /* हर चीज़ के ऊपर दिखने के लिए */
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+}
 
-  z-index: 999999;
 
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+.close-popup {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  font-weight: bold;
+  color: #9ca3af;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+.close-popup:hover {
+  color: #ff4d4d;
+}
+
+.update-popup h3 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+}
+
+.update-popup p {
+  margin: 0;
+  font-size: 14px;
+  color: #d1d5db;
 }
 
 .update-popup button {
   margin-top: 15px;
-
   width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #00b4db, #0083b0);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
 }
