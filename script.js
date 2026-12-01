@@ -612,7 +612,6 @@ let newWorker = null;
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker
     .register("./service-worker.js")
-
     .then((registration) => {
       console.log("Service Worker Registered");
 
@@ -629,38 +628,35 @@ if ("serviceWorker" in navigator) {
         });
       });
     })
-
     .catch((error) => {
       console.error("Service Worker Error:", error);
     });
 }
 
 /* ==========================================
-        UPDATE NOW BUTTON
+        UPDATE NOW & CLOSE BUTTONS
 ========================================== */
 
 document.getElementById("updateBtn").addEventListener("click", () => {
   if (newWorker) {
     newWorker.postMessage("SKIP_WAITING");
   }
+});
+
+document.getElementById("closeUpdateBtn").addEventListener("click", () => {
+  document.getElementById("updatePopup").style.display = "none";
 });
 
 /* ==========================================
         RELOAD AFTER UPDATE
 ========================================== */
 
+let refreshing = false;
 navigator.serviceWorker.addEventListener("controllerchange", () => {
-  window.location.reload();
-});
-
-document.getElementById("updateBtn").addEventListener("click", () => {
-  if (newWorker) {
-    newWorker.postMessage("SKIP_WAITING");
+  if (!refreshing) {
+    window.location.reload();
+    refreshing = true;
   }
-});
-
-navigator.serviceWorker.addEventListener("controllerchange", () => {
-  window.location.reload();
 });
 
 /* ==========================================
