@@ -1,4 +1,4 @@
-const CACHE_NAME = "lab-calculator-v2";
+const CACHE_NAME = "lab-calculator-v3";
 
 const FILES = ["./", "./index.html", "./style.css", "./script.js"];
 
